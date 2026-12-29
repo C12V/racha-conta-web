@@ -3,7 +3,7 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>Racha Conta</title>
+  <title>Racha Conta — Comanda de Divisão</title>
   <link rel="stylesheet" href="css/racha.css">
   <script src="js/settlement.js" defer></script>
   <script src="js/storage.js" defer></script>
@@ -11,145 +11,148 @@
   <script src="js/app.js" defer></script>
 </head>
 <body>
-  <header class="hero">
-    <div class="hero-inner">
-      <div>
-        <h1>Racha Conta</h1>
-        <p class="hero-sub">Divida viagens, churrascos e jantares com cálculo mínimo de PIX em centavos exatos.</p>
-      </div>
-      <div class="event-controls">
-        <select id="event-select" aria-label="Selecionar evento"></select>
-        <button type="button" id="new-event-btn" class="btn btn-light">Novo evento</button>
-        <button type="button" id="delete-event-btn" class="btn btn-outline-light">Excluir</button>
-      </div>
-    </div>
-  </header>
-
-  <main class="container">
-    <p id="status-banner" class="banner" hidden></p>
-
-    <section class="summary-strip">
-      <div class="kpi">
-        <span class="kpi-label">Total gasto</span>
-        <strong id="kpi-total" class="kpi-value">R$ 0,00</strong>
-      </div>
-      <div class="kpi">
-        <span class="kpi-label">Participantes</span>
-        <strong id="kpi-people" class="kpi-value">0</strong>
-      </div>
-      <div class="kpi">
-        <span class="kpi-label">Gastos lançados</span>
-        <strong id="kpi-expenses" class="kpi-value">0</strong>
-      </div>
-      <div class="kpi">
-        <span class="kpi-label">PIX necessários</span>
-        <strong id="kpi-transfers" class="kpi-value">0</strong>
-      </div>
-    </section>
-
-    <div class="grid-two">
-      <section class="card">
-        <div class="card-head">
-          <h2>Pessoas do grupo</h2>
+  <div class="sheet">
+    <header class="hero">
+      <div class="hero-inner">
+        <div>
+          <span class="ticket-tag">Comanda · Acerto Exato em Centavos</span>
+          <h1>Racha Conta</h1>
+          <p class="hero-sub">Divisão de mesas, viagens e churrascos com número mínimo de transferências PIX.</p>
         </div>
-        <form id="person-form" class="inline-form">
-          <input id="person-name" type="text" placeholder="Nome (ex.: Ana)" maxlength="60" required>
-          <input id="person-pix" type="text" placeholder="Chave PIX (opcional)" maxlength="120">
-          <button type="submit" class="btn btn-primary">Adicionar</button>
-        </form>
-        <ul id="people-list" class="list"></ul>
+        <div class="event-controls">
+          <select id="event-select" aria-label="Selecionar evento"></select>
+          <button type="button" id="new-event-btn" class="btn btn-primary">Novo evento</button>
+          <button type="button" id="delete-event-btn" class="btn">Excluir</button>
+        </div>
+      </div>
+    </header>
+
+    <main class="container">
+      <p id="status-banner" class="banner" hidden></p>
+
+      <section class="summary-strip" aria-label="Resumo da comanda">
+        <div class="kpi">
+          <span class="kpi-label">Total gasto</span>
+          <strong id="kpi-total" class="kpi-value">R$ 0,00</strong>
+        </div>
+        <div class="kpi">
+          <span class="kpi-label">Participantes</span>
+          <strong id="kpi-people" class="kpi-value">0</strong>
+        </div>
+        <div class="kpi">
+          <span class="kpi-label">Lançamentos</span>
+          <strong id="kpi-expenses" class="kpi-value">0</strong>
+        </div>
+        <div class="kpi">
+          <span class="kpi-label">PIX mínimos</span>
+          <strong id="kpi-transfers" class="kpi-value">0</strong>
+        </div>
       </section>
 
+      <div class="grid-two">
+        <section class="card">
+          <div class="card-head">
+            <h2>Pessoas na mesa</h2>
+          </div>
+          <form id="person-form" class="inline-form">
+            <input id="person-name" type="text" placeholder="Nome (ex.: Ana)" maxlength="60" required>
+            <input id="person-pix" type="text" placeholder="Chave PIX (opcional)" maxlength="120">
+            <button type="submit" class="btn btn-primary">Adicionar</button>
+          </form>
+          <ul id="people-list" class="list"></ul>
+        </section>
+
+        <section class="card">
+          <div class="card-head">
+            <h2>Lançar despesa</h2>
+          </div>
+          <form id="expense-form" class="stack-form">
+            <div class="row-two">
+              <label>
+                Descrição
+                <input id="exp-desc" type="text" placeholder="Ex.: Carne e carvão" maxlength="80" required>
+              </label>
+              <label>
+                Valor total (R$)
+                <input id="exp-amount" type="text" placeholder="120,50" inputmode="decimal" required>
+              </label>
+            </div>
+
+            <div class="row-two">
+              <label>
+                Quem pagou?
+                <select id="payer-mode">
+                  <option value="single">Uma pessoa</option>
+                  <option value="multi">Dividido entre vários</option>
+                </select>
+              </label>
+              <label>
+                Como ratear?
+                <select id="split-mode">
+                  <option value="equal">Igualmente entre selecionados</option>
+                  <option value="weights">Por cotas / pesos</option>
+                  <option value="exact">Valor exato por pessoa</option>
+                </select>
+              </label>
+            </div>
+
+            <div id="payer-container" class="subpanel"></div>
+            <div id="split-container" class="subpanel"></div>
+
+            <button type="submit" class="btn btn-primary">Registrar na comanda</button>
+          </form>
+        </section>
+      </div>
+
       <section class="card">
         <div class="card-head">
-          <h2>Lançar gasto</h2>
+          <h2>Itens lançados</h2>
         </div>
-        <form id="expense-form" class="stack-form">
-          <div class="row-two">
-            <label>
-              Descrição
-              <input id="exp-desc" type="text" placeholder="Ex.: Carne e carvão" maxlength="80" required>
-            </label>
-            <label>
-              Valor total (R$)
-              <input id="exp-amount" type="text" placeholder="120,50" inputmode="decimal" required>
+        <ul id="expense-list" class="list"></ul>
+      </section>
+
+      <div class="grid-two settlement-band">
+        <section class="card">
+          <div class="card-head">
+            <h2>Saldos individuais</h2>
+          </div>
+          <ul id="balance-list" class="list"></ul>
+        </section>
+
+        <section class="card pix-card">
+          <div class="card-head">
+            <h2>Acerto mínimo (PIX)</h2>
+          </div>
+          <ul id="transfer-list" class="list"></ul>
+        </section>
+      </div>
+
+      <section class="card">
+        <div class="card-head">
+          <h2>Recibo para WhatsApp</h2>
+          <button type="button" id="copy-whatsapp-btn" class="btn btn-primary">Copiar resumo</button>
+        </div>
+        <textarea id="whatsapp-preview" rows="9" readonly aria-label="Resumo para WhatsApp"></textarea>
+      </section>
+
+      <section class="card backup-section">
+        <div class="card-head">
+          <h2>Backup local (JSON)</h2>
+          <div class="backup-actions">
+            <button type="button" id="export-json-btn" class="btn">Exportar JSON</button>
+            <label class="btn file-btn">
+              Importar JSON
+              <input id="import-json-input" type="file" accept="application/json" hidden>
             </label>
           </div>
-
-          <div class="row-two">
-            <label>
-              Quem pagou?
-              <select id="payer-mode">
-                <option value="single">Uma pessoa</option>
-                <option value="multi">Dividido entre vários</option>
-              </select>
-            </label>
-            <label>
-              Como ratear?
-              <select id="split-mode">
-                <option value="equal">Igualmente entre selecionados</option>
-                <option value="weights">Por cotas / pesos</option>
-                <option value="exact">Valor exato por pessoa</option>
-              </select>
-            </label>
-          </div>
-
-          <div id="payer-container" class="subpanel"></div>
-          <div id="split-container" class="subpanel"></div>
-
-          <button type="submit" class="btn btn-primary">Salvar gasto</button>
-        </form>
-      </section>
-    </div>
-
-    <section class="card">
-      <div class="card-head">
-        <h2>Gastos do evento</h2>
-      </div>
-      <ul id="expense-list" class="list"></ul>
-    </section>
-
-    <div class="grid-two">
-      <section class="card">
-        <div class="card-head">
-          <h2>Saldos individuais</h2>
         </div>
-        <ul id="balance-list" class="list"></ul>
+        <p class="muted">Os dados ficam salvos apenas no localStorage deste navegador. O backup aceita arquivos de até 512 KB com validação de formato.</p>
       </section>
+    </main>
 
-      <section class="card">
-        <div class="card-head">
-          <h2>Acerto mínimo (PIX)</h2>
-        </div>
-        <ul id="transfer-list" class="list"></ul>
-      </section>
-    </div>
-
-    <section class="card">
-      <div class="card-head">
-        <h2>Resumo para WhatsApp</h2>
-        <button type="button" id="copy-whatsapp-btn" class="btn btn-primary">Copiar resumo</button>
-      </div>
-      <textarea id="whatsapp-preview" rows="9" readonly aria-label="Resumo para WhatsApp"></textarea>
-    </section>
-
-    <section class="card">
-      <div class="card-head">
-        <h2>Backup local (JSON)</h2>
-        <div class="backup-actions">
-          <button type="button" id="export-json-btn" class="btn">Exportar JSON</button>
-          <label class="btn file-btn">
-            Importar JSON
-            <input id="import-json-input" type="file" accept="application/json" hidden>
-          </label>
-        </div>
-      </div>
-      <p class="muted">Os dados ficam salvos apenas no localStorage deste navegador. O backup aceita arquivos de até 512 KB com validação de formato.</p>
-    </section>
-  </main>
-
-  <footer class="footer">
-    <span>Racha Conta — 100% offline no navegador, cálculos exatos em centavos inteiros.</span>
-  </footer>
+    <footer class="footer">
+      <span>Racha Conta — 100% offline no navegador, cálculos exatos em centavos inteiros.</span>
+    </footer>
+  </div>
 </body>
 </html>
