@@ -19,7 +19,7 @@ Depois de calcular o saldo líquido de cada pessoa (total pago menos total devid
 
 ## Backup local
 
-Todos os eventos ficam salvos no `localStorage` do navegador. Você pode exportar um arquivo JSON de backup e importá-lo depois em outro aparelho. Na importação, o aplicativo valida o esquema dos dados e limita o arquivo a 512 KB.
+Todos os eventos ficam salvos no `localStorage` do navegador. Você pode exportar um arquivo JSON de backup e importá-lo depois em outro aparelho. Na importação, o aplicativo válida o esquema dos dados e limita o arquivo a 512 KB.
 
 ## Publicação na Vercel e GitHub Pages
 
